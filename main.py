@@ -128,7 +128,10 @@ def parse_number(text: str) -> "float | None":
        program does not crash, and we return None instead.
 
     2. The return type hint "float | None" means "this function returns
-       either a float or None".
+       either a float or None". It is written in quotes so Python treats
+       it as plain text and does not evaluate it when the function is
+       defined. This avoids errors on Python versions that do not support
+       the | symbol in type hints.
 
     3. math.isfinite(): float() accepts the strings "nan" and "inf", which
        are not real prices or quantities. isfinite() returns False for them,
@@ -168,10 +171,14 @@ def take_message(state: State) -> str:
     return message
 
 
-def find_project(state: State, project_name: str) -> "Project | None":    
+def find_project(state: State, project_name: str) -> "Project | None":
     """Return the Project with the given name, or None if it does not exist.
+
     ADVANCED TECHNIQUE: "Project | None" in the return type hint means
-    the function returns either a Project or None.
+    the function returns either a Project or None. It is written in quotes
+    so Python treats it as plain text and does not evaluate it when the
+    function is defined, which avoids errors on Python versions that do
+    not support the | symbol in type hints.
     """
     for project in state.projects:
         if project.name == project_name:
@@ -212,6 +219,9 @@ def calculate_material_cost(state: State, project_name: str) -> float:
 def default_project_choice(state: State, project_options: list[str]) -> str:
     """Pick which project should be pre-selected in an "Add" form.
 
+    ADVANCED TECHNIQUE: The type hint list[str] means project_options is
+    a list that contains strings (the project names).
+
     Uses the project the user last viewed (state.selected_project) if it
     still exists; otherwise falls back to the first project.
     """
@@ -249,7 +259,6 @@ def home(state: State) -> Page:
 # ---------------------------------
 # PROJECT ROUTES
 # ---------------------------------
-
 
 @route
 def projects(state: State) -> Page:
@@ -684,9 +693,17 @@ def save_material(
 
     return materials(state)
 
+
 @route
 def remove_material(state: State, material_number: int) -> Page:
-    # Make sure the position is valid before deleting anything.
+    """Delete one material from the list and return to the Materials page.
+
+    ADVANCED TECHNIQUE: list.pop(index) removes the item at that position
+    in the list AND returns it. We keep the returned Material in
+    "removed" so we can show its name in the confirmation message.
+    The range check first makes sure the position exists, because pop()
+    crashes with an IndexError if the position is out of range.
+    """
     if material_number < 0 or material_number >= len(state.materials):
         state.message = "That material could not be found."
         return materials(state)
@@ -695,6 +712,8 @@ def remove_material(state: State, material_number: int) -> Page:
     state.message = removed.name + " was removed."
 
     return materials(state)
+
+
 # ---------------------------------
 # BUDGET SUMMARY
 # ---------------------------------
@@ -715,10 +734,16 @@ def budget_summary(state: State) -> Page:
 
         content.append(HorizontalRule())
         content.append(Header(project.name, 2))
+
+        # LineBreak() puts each piece of information on its own line.
         content.append("Location: " + project.location)
+        content.append(LineBreak())
         content.append("Original Budget: " + format_money(project.budget))
+        content.append(LineBreak())
         content.append("Material Costs: " + format_money(material_cost))
+        content.append(LineBreak())
         content.append("Remaining Budget: " + format_money(remaining_budget))
+        content.append(LineBreak())
 
         if remaining_budget < 0:
             content.append(Div(
@@ -728,6 +753,7 @@ def budget_summary(state: State) -> Page:
             ))
         else:
             content.append("This project is within its material budget.")
+            content.append(LineBreak())
 
     content.append(HorizontalRule())
     content.append(Button("Home", "home"))
