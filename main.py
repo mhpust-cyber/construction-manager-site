@@ -15,6 +15,8 @@ set_site_information(
 hide_debug_information()
 set_website_framed(False)
 
+
+
 add_website_css("body", "background-color: #e6e6e6; color: #2b2b2b; font-family: 'Trebuchet MS', Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px;")
 add_website_css("h1", "background-color: #2b2b2b; color: #FFC20E; padding: 15px; text-transform: uppercase; letter-spacing: 2px; border-bottom: 10px solid; border-image: repeating-linear-gradient(45deg, #FFC20E, #FFC20E 10px, #2b2b2b 10px, #2b2b2b 20px) 10;")
 add_website_css("h2", "border-left: 8px solid #FFC20E; padding-left: 10px;")
@@ -304,16 +306,24 @@ def add_project(state: State) -> Page:
         take_message(state),
 
         "Project Name:",
+        LineBreak(),
         TextBox("project_name", ""),
+        LineBreak(),
 
         "Project Location:",
+        LineBreak(),
         TextBox("project_location", ""),
+        LineBreak(),
 
         "Project Description:",
+        LineBreak(),
         TextArea("project_description", ""),
+        LineBreak(),
 
         "Project Budget:",
+        LineBreak(),
         TextBox("project_budget", "0"),
+        LineBreak(),
 
         Button("Save Project", "save_project"),
         Button("Cancel", "projects")
@@ -483,20 +493,28 @@ def add_task(state: State) -> Page:
         take_message(state),
 
         "Task Name:",
+        LineBreak(),
         TextBox("task_name", ""),
+        LineBreak(),
 
         "Choose a Project:",
+        LineBreak(),
         SelectBox(
             "project_name",
             project_options,
             default_project_choice(state, project_options)
         ),
+        LineBreak(),
 
         "Task Description:",
+        LineBreak(),
         TextArea("task_description", ""),
+        LineBreak(),
 
         "Task Status:",
+        LineBreak(),
         SelectBox("task_status", TASK_STATUSES, "Not Started"),
+        LineBreak(),
 
         Button("Save Task", "save_task"),
         Button("Cancel", "tasks")
@@ -618,23 +636,33 @@ def add_material(state: State) -> Page:
         take_message(state),
 
         "Material Name:",
+        LineBreak(),
         TextBox("material_name", ""),
+        LineBreak(),
 
         "Choose a Project:",
+        LineBreak(),
         SelectBox(
             "project_name",
             project_options,
             default_project_choice(state, project_options)
         ),
+        LineBreak(),
 
         "Quantity (numbers only):",
+        LineBreak(),
         TextBox("amount", "1"),
+        LineBreak(),
 
         "Select Material Unit:",
+        LineBreak(),
         SelectBox("unit", MATERIAL_UNITS, "pounds"),
+        LineBreak(),
 
         "Price Per Unit:",
+        LineBreak(),
         TextBox("price", "0"),
+        LineBreak(),
 
         Button("Save Material", "save_material"),
         Button("Cancel", "materials")
