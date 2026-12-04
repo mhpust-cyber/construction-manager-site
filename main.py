@@ -16,7 +16,6 @@ hide_debug_information()
 set_website_framed(False)
 
 
-
 add_website_css("body", "background-color: #e6e6e6; color: #2b2b2b; font-family: 'Trebuchet MS', Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px;")
 add_website_css("h1", "background-color: #2b2b2b; color: #FFC20E; padding: 15px; text-transform: uppercase; letter-spacing: 2px; border-bottom: 10px solid; border-image: repeating-linear-gradient(45deg, #FFC20E, #FFC20E 10px, #2b2b2b 10px, #2b2b2b 20px) 10;")
 add_website_css("h2", "border-left: 8px solid #FFC20E; padding-left: 10px;")
@@ -802,3 +801,4 @@ start_server(
         "Welcome to your Construction Project Manager!"
     )
 )
+
